@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level Up - WordPress</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #FBFAF6;
+            color: #3B4850;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            color: #102A43;
+            line-height: 1.1;
+        }
+        h1 { font-size: 48px; }
+        h2 { font-size: 40px; margin-bottom: 32px; }
+        h3 { font-size: 24px; margin-bottom: 16px; }
+        
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(251, 250, 246, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #E2D9C8;
+            padding: 16px 0;
+            z-index: 100;
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        .logo {
+            font-size: 18px;
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            color: #102A43;
+        }
+        nav a {
+            color: #3B4850;
+            text-decoration: none;
+            margin: 0 24px;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        nav a:hover { color: #B0892F; }
+        
+        .btn {
+            padding: 12px 32px;
+            border: 2px solid #B0892F;
+            background: #B0892F;
+            color: white;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #8B6F2A;
+            border-color: #8B6F2A;
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #B0892F;
+            border: 2px solid #B0892F;
+        }
+        .btn-secondary:hover {
+            background: #F3EFE7;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        section:nth-child(even) {
+            background: #F3EFE7;
+        }
+        
+        .eyebrow {
+            font-size: 12px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: #B0892F;
+            margin-bottom: 16px;
+        }
+        
+        /* Hero */
+        .hero {
+            padding: 120px 0;
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 24px;
+        }
+        .hero-subtitle {
+            font-size: 18px;
+            color: #7A8893;
+            margin-bottom: 32px;
+            max-width: 600px;
+        }
+        .hero-ctas {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .hero-trust {
+            font-size: 13px;
+            color: #7A8893;
+        }
+        .hero-trust strong { color: #B0892F; }
+        
+        /* 3-up cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .card {
+            background: white;
+            border: 1px solid #E2D9C8;
+            border-radius: 8px;
+            padding: 32px;
+            box-shadow: 0 2px 8px rgba(16, 42, 67, 0.08);
+            transition: all 0.3s;
+        }
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(16, 42, 67, 0.12);
+            border-color: #B0892F;
+        }
+        .card h3 { color: #102A43; margin-bottom: 12px; }
+        .card p { color: #7A8893; font-size: 14px; }
+        
+        /* 5-up masonry */
+        .grid-5 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .grid-item {
+            background: white;
+            border: 1px solid #E2D9C8;
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+        }
+        .grid-item .number {
+            font-size: 32px;
+            font-family: 'Fraunces', serif;
+            color: #B0892F;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .grid-item p { font-size: 12px; color: #7A8893; }
+        
+        /* Stat */
+        .stat-section {
+            text-align: center;
+            padding: 96px 40px;
+        }
+        .stat-number {
+            font-size: 120px;
+            font-family: 'Fraunces', serif;
+            color: #B0892F;
+            line-height: 1;
+            font-weight: 700;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #B0892F, #8B6F2A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-desc {
+            font-size: 16px;
+            color: #3B4850;
+            margin-bottom: 8px;
+        }
+        .stat-cite {
+            font-size: 12px;
+            color: #7A8893;
+        }
+        
+        /* Process */
+        .process-steps {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+        .step-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .step-row:nth-child(even) {
+            direction: rtl;
+        }
+        .step-row:nth-child(even) > * {
+            direction: ltr;
+        }
+        .step-number {
+            font-size: 48px;
+            font-family: 'Fraunces', serif;
+            color: #B0892F;
+            font-weight: 700;
+        }
+        .step h3 { color: #102A43; margin-bottom: 16px; }
+        .step-content p { color: #7A8893; margin-bottom: 16px; }
+        .step ul { list-style: none; margin-top: 16px; }
+        .step li { font-size: 13px; color: #7A8893; margin-bottom: 8px; padding-left: 20px; position: relative; }
+        .step li:before { content: "–"; position: absolute; left: 0; color: #B0892F; }
+        
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #B0892F, transparent);
+            margin: 48px 0;
+        }
+        
+        .quote-band {
+            background: #102A43;
+            color: white;
+            padding: 32px;
+            border-radius: 8px;
+            margin-top: 48px;
+            text-align: center;
+        }
+        .quote-band p { font-size: 18px; font-style: italic; margin-bottom: 16px; }
+        
+        /* Why This */
+        .why-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+        .why-prose p { color: #7A8893; margin-bottom: 16px; }
+        .why-prose strong { color: #B0892F; }
+        
+        /* Stats cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+        }
+        .stat-card {
+            background: white;
+            border: 1px solid #E2D9C8;
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+        }
+        .stat-card .number {
+            font-size: 48px;
+            font-family: 'Fraunces', serif;
+            color: #B0892F;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .stat-card p { font-size: 13px; color: #7A8893; }
+        
+        /* Founders */
+        .founders-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .founder-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: center;
+            padding: 32px;
+            background: white;
+            border: 1px solid #E2D9C8;
+            border-radius: 8px;
+        }
+        .founder-avatar {
+            width: 100%;
+            padding-bottom: 100%;
+            position: relative;
+            background: linear-gradient(135deg, #B0892F, #8B6F2A);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 700;
+            color: white;
+        }
+        .founder-info h3 { margin-bottom: 4px; }
+        .founder-role { font-size: 13px; color: #7A8893; margin-bottom: 12px; }
+        .founder-info p { font-size: 12px; color: #7A8893; line-height: 1.6; }
+        
+        /* Comparison */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .comparison-table th {
+            background: #102A43;
+            color: white;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .comparison-table td {
+            padding: 16px;
+            border-bottom: 1px solid #E2D9C8;
+            color: #3B4850;
+        }
+        .comparison-table tr:nth-child(odd) { background: #FBFAF6; }
+        .comparison-table tr:hover { background: #F3EFE7; }
+        
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .testimonial {
+            background: white;
+            border: 1px solid #E2D9C8;
+            border-radius: 8px;
+            padding: 32px;
+            box-shadow: 0 2px 8px rgba(16, 42, 67, 0.08);
+        }
+        .testimonial-text {
+            font-size: 15px;
+            color: #3B4850;
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+        .testimonial-author {
+            font-size: 13px;
+            color: #7A8893;
+        }
+        .testimonial-author strong { color: #B0892F; }
+        
+        /* FAQ */
+        .faq-item {
+            background: white;
+            border: 1px solid #E2D9C8;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+        .faq-question:hover {
+            background: #F3EFE7;
+            color: #B0892F;
+        }
+        .faq-answer {
+            padding: 0 20px 20px;
+            color: #7A8893;
+            display: none;
+            font-size: 14px;
+        }
+        .faq-answer.open { display: block; }
+        .faq-toggle {
+            color: #B0892F;
+            transition: transform 0.3s;
+        }
+        .faq-toggle.open { transform: rotate(180deg); }
+        
+        /* CTA section */
+        .cta-section {
+            background: #102A43;
+            border-radius: 8px;
+            padding: 48px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            color: white;
+        }
+        .cta-section h2 { color: white; }
+        .cta-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            font-size: 13px;
+            color: #E2D9C8;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .form-group input, .form-group select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            padding: 12px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+        }
+        .form-group input::placeholder, .form-group select {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #B0892F;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        /* Footer */
+        footer {
+            background: #102A43;
+            color: #E2D9C8;
+            padding: 48px 0;
+        }
+        footer .container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+        footer h4 { color: white; margin-bottom: 16px; font-weight: 600; }
+        footer a { color: #E2D9C8; text-decoration: none; display: block; margin-bottom: 8px; font-size: 13px; }
+        footer a:hover { color: #B0892F; }
+        footer .copyright { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 24px; margin-top: 24px; font-size: 12px; text-align: center; color: #A0AAAA; }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 36px; }
+            h2 { font-size: 28px; }
+            .cards-grid, .grid-5, .stats-grid, .founders-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            .step-row {
+                grid-template-columns: 1fr;
+            }
+            .why-section, .cta-section {
+                grid-template-columns: 1fr;
+            }
+            footer .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">L — Level Up</div>
+            <nav>
+                <a href="#problem">The Problem</a>
+                <a href="#process">Process</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="btn">Start Diagnostic</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <p class="eyebrow">▼ Founder-led intervention</p>
+            <h1>Founder Built.<br>Founder Led.<br>Founder Delivered.</h1>
+            <p class="hero-subtitle">Scale your business without losing control. We diagnose what's breaking and install the systems to fix it.</p>
+            <div class="hero-ctas">
+                <button class="btn">Start your Founder Scale Diagnostic</button>
+                <button class="btn btn-secondary">Learn more</button>
+            </div>
+            <p class="hero-trust"><strong>3 Founders</strong> · <strong>5 Business Exits</strong> · <strong>30+ Years</strong> combined</p>
+        </div>
+    </section>
+
+    <section id="problem">
+        <div class="container">
+            <p class="eyebrow">The Problem</p>
+            <h2>When Growth Outpaces Structure</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>The Dependency Problem</h3>
+                    <p>Your revenue lives in one person's head. Scale stops when you hit the ceiling of what one founder can manage.</p>
+                </div>
+                <div class="card">
+                    <h3>Unpredictable Revenue</h3>
+                    <p>No repeatable sales process. You're winning deals through hustle, not systems. Revenue is lumpy and scary.</p>
+                </div>
+                <div class="card">
+                    <h3>Hiring Creates Chaos</h3>
+                    <p>You bring in a team but can't hand over work. New people slow you down because nothing's documented.</p>
+                </div>
+            </div>
+            <div class="divider"></div>
+            <p style="text-align: center; color: #7A8893; font-style: italic;">We've been here. We know the weight of building alone.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <p class="eyebrow">What We Find</p>
+            <h2>The 5 Structural Pain Points</h2>
+            <div class="grid-5">
+                <div class="grid-item">
+                    <div class="number">01</div>
+                    <p>No sales repeatability</p>
+                </div>
+                <div class="grid-item">
+                    <div class="number">02</div>
+                    <p>Weak financial controls</p>
+                </div>
+                <div class="grid-item">
+                    <div class="number">03</div>
+                    <p>Operations chaos</p>
+                </div>
+                <div class="grid-item">
+                    <div class="number">04</div>
+                    <p>Team confusion</p>
+                </div>
+                <div class="grid-item">
+                    <div class="number">05</div>
+                    <p>Founder burnout</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stat-section">
+        <div class="container">
+            <div class="stat-number">49%</div>
+            <p class="stat-desc">of fast-growth companies crash when they scale too fast without systems in place</p>
+            <p class="stat-cite">FounderScale Revenue Report, 2023</p>
+        </div>
+    </section>
+
+    <section id="process">
+        <div class="container">
+            <p class="eyebrow">How We Step In</p>
+            <h2>Our 3-Phase Process</h2>
+            <div class="process-steps">
+                <div class="step-row">
+                    <div>
+                        <div class="step-number">01</div>
+                    </div>
+                    <div class="step-content">
+                        <h3>Diagnose</h3>
+                        <p>We run your Founder Scale Diagnostic — a forensic audit of your business to pinpoint the exact structural gaps holding you back.</p>
+                        <ul>
+                            <li>Full business systems review</li>
+                            <li>Revenue & operations audit</li>
+                            <li>Team & capability analysis</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="step-row">
+                    <div>
+                        <div class="step-number">02</div>
+                    </div>
+                    <div class="step-content">
+                        <h3>Install</h3>
+                        <p>We design and install the systems. Not advice — actual systems built inside your business, with your team trained to run them.</p>
+                        <ul>
+                            <li>Sales process design</li>
+                            <li>Financial control framework</li>
+                            <li>Operations manual</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="step-row">
+                    <div>
+                        <div class="step-number">03</div>
+                    </div>
+                    <div class="step-content">
+                        <h3>Stabilise & Scale</h3>
+                        <p>We hand it back to you. Founder independence. The systems run, your team owns them, and you go from operator to strategist.</p>
+                        <ul>
+                            <li>Team capability handoff</li>
+                            <li>Ongoing stability monitoring</li>
+                            <li>Growth coaching</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="quote-band">
+                <p>"Scaling before structure destroys good businesses. We fix that."</p>
+                <button class="btn" style="background: white; color: #102A43; border-color: white; margin-top: 16px;">Get your diagnostic</button>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <p class="eyebrow">Why This Exists</p>
+            <h2>Founders Don't Need Advice. They Need Intervention.</h2>
+            <div class="why-section">
+                <div class="why-prose">
+                    <p><strong>Level Up is the platform. The founders are the value.</strong></p>
+                    <p>We're not consultants handing you frameworks. We're operators who've scaled from zero to hundreds of millions in revenue. We know what works because we've lived it.</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="number">$50M+</div>
+                        <p>in client revenue scaled</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">50+</div>
+                        <p>founders coached</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">30+</div>
+                        <p>years combined</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <p class="eyebrow">Meet the Founders</p>
+            <h2>The People Behind the Platform</h2>
+            <div class="founders-grid">
+                <div class="founder-card">
+                    <div class="founder-avatar"></div>
+                    <div class="founder-info">
+                        <h3>Paul Vincent</h3>
+                        <div class="founder-role">Sales Architect</div>
+                        <p>Built repeatable sales systems that scaled 7 companies to $10M+ ARR. Now coaches founders on predictable growth.</p>
+                    </div>
+                </div>
+                <div class="founder-card">
+                    <div class="founder-avatar"></div>
+                    <div class="founder-info">
+                        <h3>Naomi Skye</h3>
+                        <div class="founder-role">Strategic Lead</div>
+                        <p>Scaled operations at 3 exits. Specialises in building the systems that let founders step back and think strategically.</p>
+                    </div>
+                </div>
+                <div class="founder-card">
+                    <div class="founder-avatar"></div>
+                    <div class="founder-info">
+                        <h3>Tamara Maree</h3>
+                        <div class="founder-role">Head of Brands & Marketing</div>
+                        <p>Built personal brands and communities for founders. Creates the positioning and messaging that attracts your ideal clients.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <p class="eyebrow">The Difference</p>
+            <h2>Most Consultants vs. Level Up</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th style="color: white;">Most Consultants</th>
+                        <th style="color: white;">Level Up</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Advice and recommendations</td>
+                        <td><strong>Built systems inside your business</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Report handed to you</td>
+                        <td><strong>Team trained to run the system</strong></td>
+                    </tr>
+                    <tr>
+                        <td>6–12 month engagement</td>
+                        <td><strong>Long-term founder partnership</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Process-based</td>
+                        <td><strong>Results and revenue-focused</strong></td>
+                    </tr>
+                    <tr>
+                        <td>One-size-fits-all frameworks</td>
+                        <td><strong>Custom-built for your business</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <p class="eyebrow">What Founders Say</p>
+            <h2>Real Results From Real Founders</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <p class="testimonial-text">"Within 6 months, we went from £2M to £5M ARR. Paul's sales system was the difference. We went from lucky to repeatable."</p>
+                    <p class="testimonial-author"><strong>Sarah Chen</strong>, Co-founder & Principal</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"The diagnostic alone was worth 10x what we paid. They identified the exact bottleneck killing our growth."</p>
+                    <p class="testimonial-author"><strong>Marcus Williams</strong>, Founder</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"For the first time, I could step away from day-to-day and the business didn't collapse. Tamara built that confidence."</p>
+                    <p class="testimonial-author"><strong>Jennifer Park</strong>, Co-founder</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Systems sound boring. But they give you freedom. Worth every pound."</p>
+                    <p class="testimonial-author"><strong>David Thompson</strong>, Principal</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"We went from chaos to clarity. Now I know our numbers, our process, and our growth path. Game-changer."</p>
+                    <p class="testimonial-author"><strong>Lisa Rodriguez</strong>, Founder</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <p class="eyebrow">Common Questions</p>
+            <h2>FAQ</h2>
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.nextElementSibling.classList.toggle('open'); this.querySelector('.faq-toggle').classList.toggle('open');">
+                    <span>How are you different from other consultants?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">We don't hand you a report. We install systems inside your business and train your team to own them. You get founder partnership, not consulting advice.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.nextElementSibling.classList.toggle('open'); this.querySelector('.faq-toggle').classList.toggle('open');">
+                    <span>How long does the process take?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">The diagnostic is 2 weeks. The install phase is 3–4 months. Then we stabilise and you own the systems. Total timeline: 4–5 months intensive.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.nextElementSibling.classList.toggle('open'); this.querySelector('.faq-toggle').classList.toggle('open');">
+                    <span>Who is this for?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">Founders running £500K–£10M revenue businesses. You've hit the ceiling of founder-led hustle. Ready to scale with systems.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.nextElementSibling.classList.toggle('open'); this.querySelector('.faq-toggle').classList.toggle('open');">
+                    <span>Do you work outside Australia?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">Yes. We work with founders globally. Most engagement is remote with one initial in-person diagnostic week.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.nextElementSibling.classList.toggle('open'); this.querySelector('.faq-toggle').classList.toggle('open');">
+                    <span>What's the investment?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">Diagnostic: £2,500. Install phase: £15K–£75K depending on scope. Transparent pricing before you commit.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="cta-section">
+                <div>
+                    <h2>Let's diagnose what's breaking.</h2>
+                    <p>Suitable for founders running £500K–£10M revenue.</p>
+                </div>
+                <div class="cta-form">
+                    <div class="form-group">
+                        <label>Full name</label>
+                        <input type="text" placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label>Work email</label>
+                        <input type="email" placeholder="your@company.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Current revenue</label>
+                        <select>
+                            <option>Select range</option>
+                            <option>£500K–£1M</option>
+                            <option>£1M–£3M</option>
+                            <option>£3M–£5M</option>
+                            <option>£5M–£10M</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>What feels stuck?</label>
+                        <input type="text" placeholder="Sales / Team / Operations...">
+                    </div>
+                    <button class="btn" style="align-self: flex-start; margin-top: 8px;">Book your diagnostic</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div>
+                <h4>Services</h4>
+                <a href="#">Founder Scale Diagnostic</a>
+                <a href="#">Founder-Led Build Out</a>
+                <a href="#">Founder Coaching</a>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="#">About Level Up</a>
+                <a href="#">Our Approach</a>
+                <a href="#">Resources</a>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <a href="tel:+61250239888">+61 2 5023 9888</a>
+                <a href="mailto:hello@levelup.com.au">hello@levelup.com.au</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">© 2026 Level Up</a>
+            </div>
+            <div class="copyright">
+                <p>We acknowledge the Gadigal people as the Traditional Custodians of the land on which we work.</p>
+                <p>© 2026 Level Up. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
